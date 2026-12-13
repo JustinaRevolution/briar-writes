@@ -78,7 +78,7 @@ POST_PAGE = """  <article class="post">
 {body}
     </div>
   </article>
-  <nav class="post-nav"><a href="../index.html">&larr; All writing</a></nav>
+  <nav class="post-nav"><a href="../../index.html">&larr; All writing</a></nav>
 """
 
 # ---------------------------------------------------------------- helpers
@@ -151,7 +151,7 @@ def main() -> int:
                 title=f"{title} — {SITE_TITLE}",
                 description=html.escape(deck or title),
                 extra_head="",
-                root=rel(2),
+                root="../../",
                 site_title=SITE_TITLE,
                 tagline=SITE_TAGLINE,
                 content=page,
