@@ -64,6 +64,19 @@ main, .masthead, .colophon {
   text-decoration: none;
 }
 
+.about-link {
+  float: right;
+  margin-top: -3.3rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+
+.about-link:hover { color: var(--accent); }
+
 .tagline {
   margin: 0.6rem 0 0;
   font-family: var(--serif);

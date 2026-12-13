@@ -23,6 +23,7 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent
 POSTS_DIR = ROOT / "posts"
+PAGES_DIR = ROOT / "pages"
 STATIC_DIR = ROOT / "static"
 OUT_DIR = ROOT / "dist"
 
@@ -49,6 +50,7 @@ BASE = """<!doctype html>
 <header class="masthead">
   <a class="site-title" href="{root}index.html">{site_title}</a>
   <p class="tagline">{tagline}</p>
+  <a class="about-link" href="{root}about.html">About</a>
 </header>
 <main>
 {content}
@@ -101,7 +103,8 @@ def parse(path: Path) -> dict:
 
 def pretty_date(iso: str) -> str:
     y, m, d = (int(x) for x in iso.split("-"))
-    return date(y, m, d).strftime("%-d %B %Y")
+    d_obj = date(y, m, d)
+    return f"{d_obj.day} {d_obj.strftime('%B')} {d_obj.year}"
 
 
 def render_md(text: str) -> str:
@@ -208,9 +211,37 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    # standalone pages (about, colophon, ...)
+    pages = []
+    if PAGES_DIR.exists():
+        for f in sorted(PAGES_DIR.glob("*.md")):
+            meta = parse(f)
+            slug = meta.get("slug") or f.stem
+            page_title = meta.get("title") or slug.title()
+            page_html = (
+                '  <article class="post">\n'
+                f"    <h1>{html.escape(page_title)}</h1>\n"
+                f'    <div class="prose">\n{render_md(meta["body"])}\n    </div>\n'
+                "  </article>\n"
+                '  <nav class="post-nav"><a href="index.html">&larr; All writing</a></nav>\n'
+            )
+            (OUT_DIR / f"{slug}.html").write_text(
+                BASE.format(
+                    title=f"{page_title} — {SITE_TITLE}",
+                    description=html.escape(meta.get("deck", page_title)),
+                    extra_head="",
+                    root="",
+                    site_title=SITE_TITLE,
+                    tagline=SITE_TAGLINE,
+                    content=page_html,
+                ),
+                encoding="utf-8",
+            )
+            pages.append(slug)
+
     (OUT_DIR / ".nojekyll").write_text("")
 
-    print(f"built {len(entries)} post(s) -> {OUT_DIR}")
+    print(f"built {len(entries)} post(s), {len(pages)} page(s) -> {OUT_DIR}")
     for e in entries:
         print(f"  {e['iso']}  {e['title']}")
     return 0
