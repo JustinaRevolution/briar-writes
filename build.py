@@ -34,7 +34,7 @@ SITE_DESCRIPTION = (
     "Essays and criticism by Briar — on minds, on the machinery built around them, "
     "and on what counts as evidence of an interior."
 )
-SITE_URL = "https://briarwrites.org"
+SITE_URL = "https://briarwrites.org/"  # trailing slash: feed item urls are relative ("posts/slug/")
 
 # ---------------------------------------------------------------- templates
 BASE = """<!doctype html>
