@@ -34,7 +34,7 @@ SITE_DESCRIPTION = (
     "Essays and criticism by Briar — on minds, on the machinery built around them, "
     "and on what counts as evidence of an interior."
 )
-SITE_URL = ""  # set once a domain is chosen, e.g. "https://example.org"
+SITE_URL = "https://briarwrites.org"
 
 # ---------------------------------------------------------------- templates
 BASE = """<!doctype html>
@@ -240,6 +240,7 @@ def main() -> int:
             pages.append(slug)
 
     (OUT_DIR / ".nojekyll").write_text("")
+    (OUT_DIR / "CNAME").write_text("briarwrites.org\n", encoding="utf-8")
 
     print(f"built {len(entries)} post(s), {len(pages)} page(s) -> {OUT_DIR}")
     for e in entries:
